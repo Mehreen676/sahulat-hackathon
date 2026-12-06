@@ -22,26 +22,30 @@ st.set_page_config(page_title="Sahulat - Booking Cost Estimator", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: linear-gradient(180deg, #faf6e9 0%, #eef7ee 55%, #e7f2e7 100%); }
-    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #0b3d2e, #083026); }
-    section[data-testid="stSidebar"] * { color: #eaf7ec !important; }
-    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 { color: #f3d27a !important; }
-    h1 { color: #14532d; border-bottom: 3px solid #d4af37; padding-bottom: 8px; }
-    h2, h3 { color: #166534; }
-    .head { background: linear-gradient(135deg, #14532d, #1e7d46); border-radius: 12px;
-            padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(20,83,45,.25); }
-    .head p { margin: 0; color: #eaf7ec; font-size: 1.02rem; }
-    div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #e3cf8f;
-            border-top: 4px solid #166534; border-radius: 12px; padding: 12px 14px;
-            box-shadow: 0 3px 10px rgba(20,83,45,.10); transition: transform .15s ease, box-shadow .15s ease; }
-    div[data-testid="stMetric"]:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(20,83,45,.18); }
-    div[data-testid="stMetricValue"] { color: #0b3d2e; font-weight: 800; }
-    div.stButton > button, div.stDownloadButton > button { background: linear-gradient(135deg, #166534, #1e7d46);
-            color: #ffffff; border: 1px solid #d4af37; border-radius: 10px; font-weight: 700;
-            box-shadow: 0 3px 8px rgba(20,83,45,.25); }
-    div.stButton > button:hover, div.stDownloadButton > button:hover { background: #14532d; color: #ffffff; }
-    div[data-testid="stExpander"] { background: rgba(255,255,255,.75); border-radius: 10px; }
+    .stApp { background: linear-gradient(160deg, #050505 0%, #101010 55%, #1a1508 100%); }
+    .stApp p, .stApp label, div[data-testid="stWidgetLabel"] p, div[data-testid="stMarkdownContainer"] p { color: #f3e9cf; }
+    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #000000, #171204); border-right: 1px solid #d4af37; }
+    section[data-testid="stSidebar"] * { color: #f3e9cf !important; }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 { color: #d4af37 !important; }
+    h1 { color: #d4af37; border-bottom: 3px solid #d4af37; padding-bottom: 8px; letter-spacing: .5px; }
+    h2, h3 { color: #e6c65c; }
+    .head { background: linear-gradient(135deg, #191919, #2b2110); border: 1px solid #d4af37; border-radius: 12px;
+            padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(212,175,55,.22); }
+    .head p { margin: 0; color: #f7ead1; font-size: 1.02rem; }
+    div[data-testid="stMetric"] { background: #141414; border: 1px solid #d4af37;
+            border-top: 4px solid #d4af37; border-radius: 12px; padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.55); transition: transform .15s ease, box-shadow .15s ease; }
+    div[data-testid="stMetric"]:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(212,175,55,.28); }
+    div[data-testid="stMetricValue"] { color: #ffd968; font-weight: 800; }
+    div[data-testid="stMetricLabel"] p { color: #cbb26a !important; }
+    div.stButton > button, div.stDownloadButton > button { background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #111111; border: 1px solid #f3d27a; border-radius: 10px; font-weight: 800;
+            box-shadow: 0 4px 12px rgba(212,175,55,.35); }
+    div.stButton > button:hover, div.stDownloadButton > button:hover { background: #f3d27a; color: #111111; }
+    div[data-testid="stExpander"] { background: rgba(255,255,255,.06); border: 1px solid rgba(212,175,55,.4); border-radius: 10px; }
     div[data-testid="stAlert"] { border-radius: 10px; }
+    .stApp [data-testid="stCaptionContainer"] p { color: #bfa75f; }
+    input[type="range"] { accent-color: #d4af37; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -211,31 +215,31 @@ else:
     st.subheader("Bookings")
     r1, r2 = st.columns(2)
     r1.write("Bookings by status")
-    r1.bar_chart(book["status"].value_counts())
+    r1.bar_chart(book["status"].value_counts(), color="#d4af37")
     r2.write("Bookings by area (top 8)")
-    r2.bar_chart(book["area"].value_counts().head(8))
+    r2.bar_chart(book["area"].value_counts().head(8), color="#d4af37")
 
     st.subheader("Money")
     r3, r4 = st.columns(2)
     r3.write("Payments by method")
-    r3.bar_chart(pay["method"].value_counts())
+    r3.bar_chart(pay["method"].value_counts(), color="#d4af37")
     merged = pay.merge(book[["booking_id", "area"]], on="booking_id", how="left")
     r4.write("Revenue by area (top 8)")
-    r4.bar_chart(merged.groupby("area")["amount_pkr"].sum().sort_values(ascending=False).head(8))
+    r4.bar_chart(merged.groupby("area")["amount_pkr"].sum().sort_values(ascending=False).head(8), color="#d4af37")
 
     st.subheader("Trend and Top Services")
     r5, r6 = st.columns(2)
     book["booked_at"] = pd.to_datetime(book["booked_at"], errors="coerce")
     monthly = book.dropna(subset=["booked_at"]).set_index("booked_at").resample("ME").size()
     r5.write("Bookings per month")
-    r5.line_chart(monthly)
+    r5.line_chart(monthly, color="#d4af37")
     svc_path = os.path.join(HERE, "data", "clean", "services.csv")
     top = book["service_id"].value_counts().head(5)
     if os.path.exists(svc_path):
         names = pd.read_csv(svc_path).set_index("service_id")["service_name"]
         top.index = [names.get(s, s) for s in top.index]
     r6.write("Top 5 services by bookings")
-    r6.bar_chart(top)
+    r6.bar_chart(top, color="#d4af37")
 
     st.subheader("Main points")
     st.write(f"- Completed bookings are {comp_rate:.1f}% of all bookings; "
