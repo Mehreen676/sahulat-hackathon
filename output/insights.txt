@@ -1,0 +1,8 @@
+BEFORE -> AFTER rows
+customers: 1225 -> 1200
+bookings: 8133 -> 8048
+payments: 5088 -> 5088
+
+Chart 1 insight: Completed is the biggest booking status, but Cancelled + No-Show together are a large share - Sahulat should send reminders before the slot.
+Chart 2 insight: Korangi and Gulistan-e-Johar bring the most bookings, so Sahulat should keep more providers available in those areas.
+Chart 3 insight: Payments are spread almost evenly across Raast, JazzCash, Easypaisa, Card and Cash - no single method can be removed.

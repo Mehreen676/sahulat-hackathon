@@ -1,0 +1,15 @@
+file,cleaning_step,rows_before,rows_after,note
+customers,Remove duplicate rows,1225,1201,24 duplicates removed
+customers,Remove duplicate customer_id,1201,1200,one row per customer
+customers,Standardise area + city names,1200,1200,"' pechs ', 'KHI' -> 'PECHS', 'Karachi'"
+customers,Fill missing emails,1200,1200,40 missing emails marked not_provided@example.pk
+customers,Standardise names + signup dates,1200,1200,all dates in YYYY-MM-DD
+bookings,Remove duplicate rows,8133,8073,60 duplicates removed
+bookings,Standardise area + status,8073,8073,'completed' -> 'Completed'
+bookings,Fix mixed date formats,8073,8073,'16/08/2025 19:00' and ISO dates -> one format
+bookings,Fix missing / negative / extreme prices,8073,8073,178 bad prices replaced with that service's median price
+bookings,Remove orphan customer IDs,8073,8048,25 bookings pointed to customers that do not exist
+payments,Remove duplicate rows,5088,5088,0 duplicates removed
+payments,Standardise payment methods,5088,5088,'jazz cash' -> 'JazzCash'
+payments,Convert text amounts + drop invalid,5088,5088,'1500 PKR' -> 1500; 0 invalid amounts dropped
+payments,Standardise paid_at dates,5088,5088,all dates in one format
