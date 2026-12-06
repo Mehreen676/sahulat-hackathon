@@ -22,17 +22,26 @@ st.set_page_config(page_title="Sahulat - Booking Cost Estimator", layout="wide")
 st.markdown(
     """
     <style>
-    h1 { color: #14532d; }
+    .stApp { background: linear-gradient(180deg, #faf6e9 0%, #eef7ee 55%, #e7f2e7 100%); }
+    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #0b3d2e, #083026); }
+    section[data-testid="stSidebar"] * { color: #eaf7ec !important; }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 { color: #f3d27a !important; }
+    h1 { color: #14532d; border-bottom: 3px solid #d4af37; padding-bottom: 8px; }
     h2, h3 { color: #166534; }
     .head { background: linear-gradient(135deg, #14532d, #1e7d46); border-radius: 12px;
             padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(20,83,45,.25); }
     .head p { margin: 0; color: #eaf7ec; font-size: 1.02rem; }
-    div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #d8e6d8;
+    div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #e3cf8f;
             border-top: 4px solid #166534; border-radius: 12px; padding: 12px 14px;
-            box-shadow: 0 3px 10px rgba(20,83,45,.10); }
-    div.stButton > button, div.stDownloadButton > button { background-color: #166534; color: #ffffff;
-            border: none; border-radius: 8px; font-weight: 600; }
-    div.stButton > button:hover, div.stDownloadButton > button:hover { background-color: #14532d; color: #ffffff; }
+            box-shadow: 0 3px 10px rgba(20,83,45,.10); transition: transform .15s ease, box-shadow .15s ease; }
+    div[data-testid="stMetric"]:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(20,83,45,.18); }
+    div[data-testid="stMetricValue"] { color: #0b3d2e; font-weight: 800; }
+    div.stButton > button, div.stDownloadButton > button { background: linear-gradient(135deg, #166534, #1e7d46);
+            color: #ffffff; border: 1px solid #d4af37; border-radius: 10px; font-weight: 700;
+            box-shadow: 0 3px 8px rgba(20,83,45,.25); }
+    div.stButton > button:hover, div.stDownloadButton > button:hover { background: #14532d; color: #ffffff; }
+    div[data-testid="stExpander"] { background: rgba(255,255,255,.75); border-radius: 10px; }
+    div[data-testid="stAlert"] { border-radius: 10px; }
     </style>
     """,
     unsafe_allow_html=True,
