@@ -39,7 +39,7 @@ st.markdown(
 )
 
 st.sidebar.title("Sahulat")
-page = st.sidebar.radio("Menu", ["Booking Cost Estimator", "Data Cleaning Results"])
+page = st.sidebar.radio("Menu", ["Booking Cost Estimator", "Data Cleaning Results", "Dashboard"])
 st.sidebar.write(
     "Cancellation policy: free up to 2 hours before the slot. "
     "After that, Home Services have a late fee of PKR 200. "
@@ -116,7 +116,7 @@ if page == "Booking Cost Estimator":
         st.subheader("Saved estimates")
         st.dataframe(pd.read_csv(est_file), use_container_width=True)
 
-else:
+elif page == "Data Cleaning Results":
     st.title("Data Cleaning Results")
     st.markdown(
         '<div class="head"><p>The three messy Sahulat files (bookings, customers, payments) '
@@ -167,6 +167,75 @@ else:
         p = os.path.join(out, f)
         if os.path.exists(p):
             col.download_button("Download " + f, open(p, "rb"), file_name=f)
+
+else:
+    st.title("Sahulat - Dashboard")
+    st.markdown(
+        '<div class="head"><p>One view of all three cleaned files together: '
+        "customers, bookings and payments.</p></div>",
+        unsafe_allow_html=True,
+    )
+    out = os.path.join(HERE, "output")
+    need = ["customers_clean.csv", "bookings_clean.csv", "payments_clean.csv"]
+    if not all(os.path.exists(os.path.join(out, f)) for f in need):
+        st.warning("No cleaned files yet. First run:  python clean_data.py")
+        st.stop()
+    cust = pd.read_csv(os.path.join(out, "customers_clean.csv"))
+    book = pd.read_csv(os.path.join(out, "bookings_clean.csv"))
+    pay = pd.read_csv(os.path.join(out, "payments_clean.csv"))
+
+    revenue = pay["amount_pkr"].sum()
+    completed = (book["status"] == "Completed").sum()
+    comp_rate = completed / len(book) * 100
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Total Customers", f"{len(cust):,}")
+    k2.metric("Total Bookings", f"{len(book):,}")
+    k3.metric("Total Revenue", f"PKR {revenue / 1e7:.2f} Cr")
+    k4.metric("Avg Booking Price", f"PKR {book['quoted_price_pkr'].mean():,.0f}")
+    k5, k6, k7, k8 = st.columns(4)
+    k5.metric("Completed Bookings", f"{completed:,}")
+    k6.metric("Completion Rate", f"{comp_rate:.1f}%")
+    k7.metric("Total Payments", f"{len(pay):,}")
+    k8.metric("Providers Used", f"{book['provider_id'].nunique():,}")
+    st.caption(f"Exact total revenue from payments: PKR {revenue:,.0f}")
+
+    st.subheader("Bookings")
+    r1, r2 = st.columns(2)
+    r1.write("Bookings by status")
+    r1.bar_chart(book["status"].value_counts())
+    r2.write("Bookings by area (top 8)")
+    r2.bar_chart(book["area"].value_counts().head(8))
+
+    st.subheader("Money")
+    r3, r4 = st.columns(2)
+    r3.write("Payments by method")
+    r3.bar_chart(pay["method"].value_counts())
+    merged = pay.merge(book[["booking_id", "area"]], on="booking_id", how="left")
+    r4.write("Revenue by area (top 8)")
+    r4.bar_chart(merged.groupby("area")["amount_pkr"].sum().sort_values(ascending=False).head(8))
+
+    st.subheader("Trend and Top Services")
+    r5, r6 = st.columns(2)
+    book["booked_at"] = pd.to_datetime(book["booked_at"], errors="coerce")
+    monthly = book.dropna(subset=["booked_at"]).set_index("booked_at").resample("ME").size()
+    r5.write("Bookings per month")
+    r5.line_chart(monthly)
+    svc_path = os.path.join(HERE, "data", "clean", "services.csv")
+    top = book["service_id"].value_counts().head(5)
+    if os.path.exists(svc_path):
+        names = pd.read_csv(svc_path).set_index("service_id")["service_name"]
+        top.index = [names.get(s, s) for s in top.index]
+    r6.write("Top 5 services by bookings")
+    r6.bar_chart(top)
+
+    st.subheader("Main points")
+    st.write(f"- Completed bookings are {comp_rate:.1f}% of all bookings; "
+             f"Cancelled + No-Show together are {(book['status'].isin(['Cancelled', 'No-Show']).mean() * 100):.1f}% - reminders before the slot can reduce these.")
+    st.write(f"- {book['area'].value_counts().idxmax()} is the busiest area with "
+             f"{book['area'].value_counts().max():,} bookings.")
+    st.write(f"- {pay['method'].value_counts().idxmax()} is the most used payment method; "
+             "all six methods are used almost equally.")
+    st.write(f"- Total money received through payments: PKR {revenue:,.0f}.")
 
 st.divider()
 st.caption("Sahulat - FemHack 2026, Saylani IT. Made with Python and Streamlit.")
