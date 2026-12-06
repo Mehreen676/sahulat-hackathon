@@ -18,15 +18,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 st.set_page_config(page_title="Sahulat - Booking Cost Estimator", layout="wide")
 
-# a little styling: green headings and a light header band
+# a little styling: green headings, a gradient header band and neat price cards
 st.markdown(
     """
     <style>
     h1 { color: #14532d; }
     h2, h3 { color: #166534; }
-    .head { background-color: #eef7ee; border: 1px solid #cfe3cf; border-radius: 10px;
-            padding: 14px 18px; margin-bottom: 10px; }
-    .head p { margin: 0; color: #33523a; }
+    .head { background: linear-gradient(135deg, #14532d, #1e7d46); border-radius: 12px;
+            padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(20,83,45,.25); }
+    .head p { margin: 0; color: #eaf7ec; font-size: 1.02rem; }
+    div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #d8e6d8;
+            border-top: 4px solid #166534; border-radius: 12px; padding: 12px 14px;
+            box-shadow: 0 3px 10px rgba(20,83,45,.10); }
+    div.stButton > button, div.stDownloadButton > button { background-color: #166534; color: #ffffff;
+            border: none; border-radius: 8px; font-weight: 600; }
+    div.stButton > button:hover, div.stDownloadButton > button:hover { background-color: #14532d; color: #ffffff; }
     </style>
     """,
     unsafe_allow_html=True,

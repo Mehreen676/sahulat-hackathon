@@ -1,3 +1,4 @@
-saved_at,service,category,min_pkr,max_pkr,mid_pkr,late_fee_pkr,total_pkr
-2026-12-06 11:27,Electrician,Home Services,800,3000,1900,0,1900
-2026-12-06 15:14,Home Tutor (Math),Education,3000,12000,7500,0,7500
+saved_at,service,category,min_pkr,max_pkr,mid_pkr,price_used,late_fee_pkr,total_pkr
+2026-12-06 15:59,Electricity Bill,Bills & Top-ups,2000,25000,13500,Mid price,0,13500
+2026-12-06 16:00,Home Tutor (Math),Education,3000,12000,7500,Mid price,0,7500
+2026-12-06 16:00,AC Repair,Home Services,2500,6000,4250,Mid price,0,4250
