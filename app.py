@@ -46,6 +46,11 @@ st.markdown(
     div[data-testid="stAlert"] { border-radius: 10px; }
     .stApp [data-testid="stCaptionContainer"] p { color: #bfa75f; }
     input[type="range"] { accent-color: #d4af37; }
+    .stApp h1 { color: #f2cd5c !important; text-shadow: 0 0 16px rgba(212,175,55,.35); }
+    .stApp h2, .stApp h3 { color: #eec95e !important; }
+    header[data-testid="stHeader"] { background-color: #050505 !important; }
+    [data-testid="stToolbar"] *, [data-testid="stAppDeployButton"] * { color: #d4af37 !important; }
+    [data-testid="stHeader"] * { color: #d4af37 !important; }
     </style>
     """,
     unsafe_allow_html=True,
